@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Steranger Electronics - Order</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:black;
+    color:white;
+}
+
+.container{
+    padding:50px;
+}
+
+h1{
+    text-align:center;
+    color:red;
+}
+
+.project-box{
+    background:#111;
+    padding:15px;
+    margin:10px auto;
+    width:80%;
+    border-radius:8px;
+}
+
+.project-title{
+    color:red;
+    font-weight:bold;
+}
+
+.price{
+    color:#00ff99;
+}
+
+button{
+    padding:8px 14px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+button:hover{
+    background:#ff3333;
+}
+
+.cart-section{
+    background:#111;
+    margin:40px auto;
+    padding:20px;
+    width:80%;
+    border:1px solid red;
+    border-radius:8px;
+}
+
+.checkout-btn{
+    margin-top:15px;
+    background:#00cc66;
+    width:100%;
+    padding:10px;
+    font-size:16px;
+}
+
+.checkout-btn:hover{
+    background:#00e673;
+}
+
+.success-box{
+    margin-top:20px;
+    padding:15px;
+    background:#003300;
+    border:1px solid #00ff99;
+    display:none;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💡 SELECT PROJECT 💡</h1>
+
+<div id="projectList"></div>
+
+<div class="cart-section">
+<h2>🛒 Your Cart</h2>
+
+<div id="cartItems"></div>
+<div><b>Total: ₹<span id="totalAmount">0</span></b></div>
+
+<input type="email" id="customerEmail" placeholder="Enter your email" required style="width:100%;padding:8px;margin-top:10px;">
+
+<form action="checkout" method="post" onsubmit="prepareOrder()">
+    <input type="hidden" name="orderData" id="orderData">
+    <input type="hidden" name="email" id="emailField">
+    <button type="submit" class="checkout-btn">Proceed to Checkout</button>
+</form>
+
+<div class="success-box" id="successMessage">
+    ✅ Order Placed Successfully! Thank you for ordering.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const projects = [
+{title:"Smart Irrigation System", price:2500},
+{title:"IoT Weather Monitoring", price:3500},
+{title:"Home Automation System", price:5500},
+{title:"Line Follower Robot", price:2200},
+{title:"Obstacle Avoiding Robot", price:2800},
+{title:"Face Recognition Door Lock", price:8500},
+{title:"RFID Attendance System", price:3000},
+{title:"Automatic Street Light", price:2500},
+{title:"Heart Rate Monitor", price:3500},
+{title:"AI Object Detection", price:9500},
+{title:"Solar Inverter Model", price:6000}
+];
+
+let cart = [];
+
+const container = document.getElementById("projectList");
+
+projects.forEach(p=>{
+const div=document.createElement("div");
+div.classList.add("project-box");
+
+div.innerHTML=`
+<div class="project-title">${p.title}</div>
+<div class="price">Price: ₹${p.price}</div>
+<button onclick="addToCart('${p.title}',${p.price})">Add to Cart</button>
+`;
+
+container.appendChild(div);
+});
+
+function addToCart(title, price){
+cart.push({title, price});
+updateCart();
+}
+
+function updateCart(){
+let total=0;
+let cartDiv=document.getElementById("cartItems");
+cartDiv.innerHTML="";
+
+cart.forEach((item,index)=>{
+total+=item.price;
+cartDiv.innerHTML+=`
+<div>
+${item.title} - ₹${item.price}
+<button onclick="removeItem(${index})">Remove</button>
+</div>`;
+});
+
+document.getElementById("totalAmount").innerText=total;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function checkout(){
+
+if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+}
+
+document.getElementById("successMessage").style.display="block";
+
+cart = [];
+updateCart();
+
+}
+
+</script>
+
+</body>
+</html>

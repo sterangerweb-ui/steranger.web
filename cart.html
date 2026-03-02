@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+    padding:40px;
+}
+
+h1{
+    color:red;
+}
+
+.cart-box{
+    background:#111;
+    padding:20px;
+    border-radius:8px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Final Cart</h1>
+
+<div class="cart-box">
+<pre id="cartDisplay"></pre>
+</div>
+
+<script>
+fetch("cart")
+.then(response => response.text())
+.then(data => {
+document.getElementById("cartDisplay").innerText = data;
+});
+</script>
+
+</body>
+</html>

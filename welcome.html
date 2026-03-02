@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome - Steranger</title>
+
+<script>
+setTimeout(function() {
+    window.location.href = "index.html";
+}, 5000);
+</script>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    font-family: Arial;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: red;
+}
+
+h1 {
+    font-size: 55px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    animation: glowText 1.5s infinite alternate;
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 10px red; }
+    to { text-shadow: 0 0 35px red; }
+}
+
+.subtitle {
+    color: white;
+    margin-bottom: 40px;
+}
+
+/* Circuit wire base */
+.wire {
+    fill: none;
+    stroke: #222;
+    stroke-width: 6;
+}
+
+/* Flowing electricity */
+.current {
+    fill: none;
+    stroke: red;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 15;
+    animation: flow 0.8s linear infinite;
+    filter: drop-shadow(0 0 8px red)
+            drop-shadow(0 0 20px red);
+}
+
+@keyframes flow {
+    to { stroke-dashoffset: -40; }
+}
+
+/* LED Glow */
+.led {
+    fill: red;
+    filter: drop-shadow(0 0 15px red)
+            drop-shadow(0 0 30px red);
+    animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+.loading {
+    color: white;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ STERANGER 📟</h1>
+<div class="subtitle">Electronic Projects & Innovation Lab</div>
+
+<svg width="600" height="250" viewBox="0 0 600 250">
+
+    <!-- Closed Circuit Path -->
+    <path d="
+        M100 125 
+        H200 
+        L230 100 
+        L260 150 
+        L290 100 
+        L320 150 
+        L350 125 
+        H450 
+        V180 
+        H100 
+        Z" 
+        class="wire"/>
+
+    <!-- Flowing Current -->
+    <path d="
+        M100 125 
+        H200 
+        L230 100 
+        L260 150 
+        L290 100 
+        L320 150 
+        L350 125 
+        H450 
+        V180 
+        H100 
+        Z" 
+        class="current"/>
+
+    <!-- Battery -->
+    <line x1="100" y1="110" x2="100" y2="140" stroke="white" stroke-width="4"/>
+    <line x1="120" y1="115" x2="120" y2="135" stroke="white" stroke-width="2"/>
+
+    <!-- LED -->
+    <circle cx="450" cy="125" r="8" class="led"/>
+
+</svg>
+
+<div class="loading">🔥🔥 We Work As An Dragon 🐲🐲</div>
+
+</body>
+</html>

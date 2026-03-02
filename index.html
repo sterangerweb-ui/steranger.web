@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Steranger - Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+    position:absolute;
+    top:20px;
+    right:40px;
+}
+
+nav a{
+    display:inline-block;
+    background:#1a1a1a;
+    padding:8px 18px;
+    margin-left:15px;
+    border-radius:6px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    border:1px solid #330000;
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    transform:translateY(-5px);
+    background:red;
+    box-shadow:0 0 15px red;
+}
+
+nav a.active{
+    background:red;
+    box-shadow:0 0 20px red;
+}
+
+/* ===== HERO ===== */
+header{
+    text-align:center;
+    padding:100px 20px 40px 20px;
+}
+
+header h1{
+    font-size:75px;
+    color:red;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.logo{
+    width:600px;
+    max-width:90%;
+    margin-top:20px;
+    border-radius:15px;
+    box-shadow:0 0 40px rgba(255,0,0,0.6);
+}
+
+/* ===== SECTIONS ===== */
+.section{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.section h2{
+    color:red;
+    margin-bottom:30px;
+}
+
+/* ===== CARDS ===== */
+.card{
+    background:#1a1a1a;
+    display:inline-block;
+    width:260px;
+    margin:15px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(255,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 30px red;
+}
+
+.logo {
+    width: 180px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    text-align:center;
+    padding:25px;
+    margin-top:60px;
+    border-top:1px solid red;
+}
+
+footer h3{
+    color:red;
+    margin-bottom:10px;
+}
+
+footer p{
+    font-size:14px;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="order.html">Order</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<header>
+    <h1>⚡STERANGER 📟</h1>
+    <p style="color:#ccc;">Electronic Projects & Innovation Lab</p>
+    <img src="logo.png" width="200">
+</header>
+
+<div class="section">
+    <h2>Our Projects</h2>
+
+    <div class="card">
+        <h3>Smart Home Automation</h3>
+        <p>Control appliances using mobile app.</p>
+    </div>
+
+    <div class="card">
+        <h3>AI Study Assistant</h3>
+        <p>ESP32 intelligent learning system.</p>
+    </div>
+
+    <div class="card">
+        <h3>Speed Limiter System</h3>
+        <p>Automatic vehicle speed control.</p>
+    </div>
+
+    <div class="card">
+        <h3>Fire Detection System</h3>
+        <p>Smoke alert monitoring system.</p>
+    </div>
+
+    <div class="card">
+        <h3>Smart Irrigation</h3>
+        <p>Automatic soil moisture watering.</p>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Customer Reviews</h2>
+
+    <div class="card">
+        ⭐⭐⭐⭐⭐ <br>
+        "Best innovation lab for electronics!" <br> – Arjun
+    </div>
+
+    <div class="card">
+        ⭐⭐⭐⭐ <br>
+        "High quality kits & fast support." <br> – Priya
+    </div>
+
+    <div class="card">
+        ⭐⭐⭐⭐⭐ <br>
+        "Perfect for student projects." <br> – Rahul
+    </div>
+</div>
+
+<footer>
+<h3>STERANGER ELECTRONICS</h3>
+<p>Innovative Electronics Projects for School & College Students</p>
+<p>Email: steranger.web@gmail.com</p>
+<p>© 2026 Steranger Electronics | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
